@@ -2,11 +2,7 @@ package me.duquee.createutilities.blocks;
 
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
-import com.simibubi.create.content.kinetics.gearbox.GearboxBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import me.duquee.createutilities.blocks.gearcube.GearcubeVisual;
-import me.duquee.createutilities.blocks.gearcube.SimpleKineticRenderer;
-import me.duquee.createutilities.blocks.lgearbox.LShapedGearboxVisual;
 import me.duquee.createutilities.blocks.voidtypes.battery.VoidBatteryRenderer;
 import me.duquee.createutilities.blocks.voidtypes.battery.VoidBatteryTileEntity;
 import me.duquee.createutilities.blocks.voidtypes.chest.VoidChestRenderer;
@@ -43,20 +39,6 @@ public class CUTileEntities {
 			.blockEntity("void_battery", VoidBatteryTileEntity::new)
 			.validBlocks(CUBlocks.VOID_BATTERY)
 			.renderer(() -> VoidBatteryRenderer::new)
-			.register();
-
-	public static final BlockEntityEntry<GearboxBlockEntity> GEARCUBE = REGISTRATE
-			.blockEntity("gearcube", GearboxBlockEntity::new)
-			.visual(() -> GearcubeVisual::new, false)
-			.validBlocks(CUBlocks.GEARCUBE)
-			.renderer(() -> SimpleKineticRenderer::new)
-			.register();
-
-	public static final BlockEntityEntry<GearboxBlockEntity> LSHAPED_GEARBOX = REGISTRATE
-			.blockEntity("lshaped_gearbox", GearboxBlockEntity::new)
-			.visual(() -> LShapedGearboxVisual::new, false)
-			.validBlocks(CUBlocks.LSHAPED_GEARBOX)
-			.renderer(() -> SimpleKineticRenderer::new)
 			.register();
 
 	public static void register() {}

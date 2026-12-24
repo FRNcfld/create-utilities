@@ -1,8 +1,6 @@
 {
   "itemGroup.createutilities.base": "Create Utilities",
 
-  "block.createutilities.gearcube": "Шестиосевая коробка передач",
-  "block.createutilities.lshaped_gearbox": "Угловая коробка передач",
   "block.createutilities.void_motor": "Эндеритовый двигатель",
   "block.createutilities.void_chest": "Эндеритовый сундук",
   "block.createutilities.void_tank": "Эндеритовый бак",
@@ -26,16 +24,6 @@
 
   "createutilities.tooltip.void_battery.header": "Информация о заряде:",
   "createutilities.tooltip.void_battery.energy": "Энергия",
-
-  "createutilities.ponder.gearcube.header": "Передача силы вращения с помощью шестиосевых коробок передач",
-  "createutilities.ponder.gearcube.text_1": "Передача вращения валов во всех направлениях может быть громоздким",
-  "createutilities.ponder.gearcube.text_2": "Более компактным вариантом реализации такой задачи может стать шестиосевая коробка передач",
-
-  "createutilities.ponder.lshaped_gearbox.header": "Передача силы вращения с помощью угловой коробки передач",
-  "createutilities.ponder.lshaped_gearbox.text_1": "Переходы между осями вращения могут быстро стать громоздкими",
-  "createutilities.ponder.lshaped_gearbox.text_2": "Более компактной альтернативой является использование коробки передач, но два вала остаются неиспользуемыми",
-  "createutilities.ponder.lshaped_gearbox.text_3": "С угловой коробкой передач вы можете сделать это более аккуратно и дёшево",
-  "createutilities.ponder.lshaped_gearbox.text_4": "Щёлкнув правой кнопкой мыши гаечным ключом, вы можете изменить положение угла",
 
   "createutilities.ponder.void_motor.header": "Использование эндеритовых двигателей",
   "createutilities.ponder.void_motor.text_1": "Эндеритовые двигатели могут передавать вращение на большие расстояния",

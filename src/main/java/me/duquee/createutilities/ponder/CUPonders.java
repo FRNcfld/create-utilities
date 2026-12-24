@@ -17,9 +17,6 @@ public class CUPonders {
 		HELPER.addStoryBoard(CUBlocks.VOID_TANK, "void_tank", VoidScenes::voidTank);
 		HELPER.addStoryBoard(CUBlocks.VOID_BATTERY, "void_battery", VoidScenes::voidBattery);
 
-		HELPER.addStoryBoard(CUBlocks.GEARCUBE, "gearcube", GearboxScenes::gearCube);
-		HELPER.addStoryBoard(CUBlocks.LSHAPED_GEARBOX, "lshaped_gearbox", GearboxScenes::lShapedGearbox);
-
 	}
 
 }

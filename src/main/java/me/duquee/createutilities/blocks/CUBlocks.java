@@ -1,19 +1,14 @@
 package me.duquee.createutilities.blocks;
 
-import com.simibubi.create.AllSpriteShifts;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
 import com.simibubi.create.content.decoration.MetalLadderBlock;
 import com.simibubi.create.content.decoration.MetalScaffoldingBlock;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
-import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.foundation.data.BuilderTransformers;
-import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import me.duquee.createutilities.blocks.gearcube.GearcubeBlock;
-import me.duquee.createutilities.blocks.lgearbox.LShapedGearboxBlock;
 import me.duquee.createutilities.blocks.voidtypes.battery.VoidBatteryBlock;
 import me.duquee.createutilities.blocks.voidtypes.chest.VoidChestBlock;
 import me.duquee.createutilities.blocks.voidtypes.motor.VoidMotorBlock;
@@ -31,7 +26,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import static com.simibubi.create.foundation.data.ModelGen.customItemModel;
-import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 import static me.duquee.createutilities.CreateUtilities.REGISTRATE;
 
@@ -124,27 +118,6 @@ public class CUBlocks {
 			.item()
 			.properties(p -> p.rarity(Rarity.EPIC))
 			.transform(customItemModel())
-			.register();
-
-	public static final BlockEntry<GearcubeBlock> GEARCUBE = REGISTRATE.block("gearcube", GearcubeBlock::new)
-			.initialProperties(SharedProperties::stone)
-			.properties(BlockBehaviour.Properties::noOcclusion)
-			.properties(p -> p.mapColor(MapColor.PODZOL))
-			//.transform(CStress.setNoImpact())
-			.transform(axeOrPickaxe())
-			.simpleItem()
-			.register();
-
-	public static final BlockEntry<LShapedGearboxBlock> LSHAPED_GEARBOX = REGISTRATE.block("lshaped_gearbox", LShapedGearboxBlock::new)
-			.initialProperties(SharedProperties::stone)
-			.properties(BlockBehaviour.Properties::noOcclusion)
-			.properties(p -> p.mapColor(MapColor.PODZOL))
-			//.transform(CStress.setNoImpact())
-			.transform(axeOrPickaxe())
-			.onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(AllSpriteShifts.ANDESITE_CASING)))
-			.onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(block, AllSpriteShifts.ANDESITE_CASING,
-					(state, face) -> !LShapedGearboxBlock.hasShaftTowards(state, face))))
-			.simpleItem()
 			.register();
 
 	public static final BlockEntry<Block> AMETHYST_TILES = REGISTRATE.block("amethyst_tiles", Block::new)

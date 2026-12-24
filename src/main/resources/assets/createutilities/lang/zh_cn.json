@@ -1,8 +1,6 @@
 {
   "itemGroup.createutilities.base": "机械动力：实用物品",
 
-  "block.createutilities.gearcube": "六轴齿轮箱",
-  "block.createutilities.lshaped_gearbox": "L形齿轮箱",
   "block.createutilities.void_motor": "虚空马达",
   "block.createutilities.void_chest": "虚空箱子",
   "block.createutilities.void_tank": "虚空流体储罐",
@@ -20,16 +18,6 @@
 
   "createutilities.tooltip.void_battery.header": "虚空蓄电池信息：",
   "createutilities.tooltip.void_battery.energy": "能量",
-
-  "createutilities.ponder.gearcube.header": "使用六轴齿轮箱传递旋转力",
-  "createutilities.ponder.gearcube.text_1": "这种向所有方向传递旋转力的方式显得相当笨重",
-  "createutilities.ponder.gearcube.text_2": "一个六轴齿轮箱可使装置变得更为紧凑",
-
-  "createutilities.ponder.lshaped_gearbox.header": "使用L形齿轮箱传递旋转力",
-  "createutilities.ponder.lshaped_gearbox.text_1": "这种改变方向的方式显得相当笨重",
-  "createutilities.ponder.lshaped_gearbox.text_2": "使用齿轮箱将比上种设计更为紧凑，但另外两个方向的接口毫无用处",
-  "createutilities.ponder.lshaped_gearbox.text_3": "有了L型齿轮箱，就能以更简洁、更经济的方式实现这一目标",
-  "createutilities.ponder.lshaped_gearbox.text_4": "持扳手右键点击它，可以改变其接口的方向",
 
   "createutilities.ponder.void_motor.header": "使用虚空马达",
   "createutilities.ponder.void_motor.text_1": "虚空马达可远距离传递旋转力",

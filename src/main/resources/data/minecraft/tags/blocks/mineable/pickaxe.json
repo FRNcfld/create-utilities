@@ -10,8 +10,6 @@
     "createutilities:void_chest",
     "createutilities:void_tank",
     "createutilities:void_battery",
-    "createutilities:gearcube",
-    "createutilities:lshaped_gearbox",
     "createutilities:amethyst_tiles",
     "createutilities:small_amethyst_tiles"
   ]

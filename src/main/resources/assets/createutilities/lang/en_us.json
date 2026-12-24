@@ -1,8 +1,6 @@
 {
   "itemGroup.createutilities.base": "Create Utilities",
 
-  "block.createutilities.gearcube": "6-Axis Gearbox",
-  "block.createutilities.lshaped_gearbox": "L-Shaped Gearbox",
   "block.createutilities.void_motor": "Void Motor",
   "block.createutilities.void_chest": "Void Chest",
   "block.createutilities.void_tank": "Void Tank",
@@ -26,16 +24,6 @@
 
   "createutilities.tooltip.void_battery.header": "Void Battery Info:",
   "createutilities.tooltip.void_battery.energy": "Energy",
-
-  "createutilities.ponder.gearcube.header": "Relaying Rotational Force using 6-Axis Gearboxes",
-  "createutilities.ponder.gearcube.text_1": "Relaying rotation in all directions can get bulky quickly",
-  "createutilities.ponder.gearcube.text_2": "A 6-Axis Gearcube is the more compact equivalent of this setup",
-
-  "createutilities.ponder.lshaped_gearbox.header": "Relaying Rotational Force using L-Shaped Gearboxes",
-  "createutilities.ponder.lshaped_gearbox.text_1": "Changing directions can get bulky quickly",
-  "createutilities.ponder.lshaped_gearbox.text_2": "A more compact alternative to this setup is using a Gearbox, but two shafts go unused",
-  "createutilities.ponder.lshaped_gearbox.text_3": "With an L-Shaped Gearbox you can make this in a cleaner and cheaper way",
-  "createutilities.ponder.lshaped_gearbox.text_4": "By Right-clicking it with a Wrench, you can change the orientation of the secondary axis",
 
   "createutilities.ponder.void_motor.header": "Using Void Motors",
   "createutilities.ponder.void_motor.text_1": "Void Motors can transmit Rotational Force across distances",
