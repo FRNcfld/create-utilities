@@ -13,6 +13,11 @@ public class VoidBatteryData extends VoidStorageData<VoidBattery> {
 	}
 
 	@Override
+	protected boolean pruneEmptyOnSave() {
+		return true;
+	}
+
+	@Override
 	public @NotNull CompoundTag save(@NotNull CompoundTag tag) {
 		return super.save(tag, VoidBattery::isEmpty, VoidBattery::serializeNBT);
 	}

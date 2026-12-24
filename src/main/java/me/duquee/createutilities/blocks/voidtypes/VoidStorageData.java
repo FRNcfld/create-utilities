@@ -7,6 +7,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -20,13 +21,23 @@ public abstract class VoidStorageData<T> extends SavedData {
         return storages.computeIfAbsent(key, function);
     }
 
+    protected boolean pruneEmptyOnSave() {
+        return false;
+    }
+
     public @NotNull CompoundTag save(@NotNull CompoundTag tag,
                                      Function<T, Boolean> isEmpty,
                                      Function<T, CompoundTag> serializeNBT) {
-        storages.forEach( (key, inventory) -> {
-            if (!isEmpty.apply(inventory))
-                tag.put(key.toString(), serializeNBT.apply(inventory));
-        } );
+        Iterator<Map.Entry<NetworkKey, T>> iterator = storages.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<NetworkKey, T> entry = iterator.next();
+            T storage = entry.getValue();
+            if (isEmpty.apply(storage)) {
+                if (pruneEmptyOnSave()) iterator.remove();
+                continue;
+            }
+            tag.put(entry.getKey().toString(), serializeNBT.apply(storage));
+        }
         return tag;
     }
 
@@ -37,6 +48,8 @@ public abstract class VoidStorageData<T> extends SavedData {
         S data = storageDataSupplier.get();
         tag.getAllKeys().forEach(k -> {
             NetworkKey key = NetworkKey.fromString(k);
+            // 非法 key（fromString 已记录日志）直接跳过，避免读档崩溃
+            if (key == null) return;
             T inventory = storageSupplier.apply(key);
             deserializeNBT.accept(inventory, tag.getCompound(k));
             data.storages.put(key, inventory);

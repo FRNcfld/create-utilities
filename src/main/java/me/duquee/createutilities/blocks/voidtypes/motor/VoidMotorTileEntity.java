@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.apache.commons.lang3.tuple.Triple;
 
 import java.util.List;
+import java.util.Set;
 
 public class VoidMotorTileEntity extends KineticBlockEntity {
 
@@ -48,7 +49,18 @@ public class VoidMotorTileEntity extends KineticBlockEntity {
 
 	@Override
 	public List<BlockPos> addPropagationLocations(IRotate block, BlockState state, List<BlockPos> neighbours) {
-		neighbours.addAll(link.getNetwork());
+		// 以网络中坐标最小的马达为 hub 组成星形拓扑，避免 N 个马达两两相连产生 N² 条传播边；
+		// 网络只包含已加载的马达，hub 必然存在。
+		Set<BlockPos> network = link.getNetwork();
+		if (network.size() <= 1) return neighbours;
+		BlockPos self = getBlockPos();
+		BlockPos hub = null;
+		for (BlockPos pos : network) {
+			if (hub == null || pos.asLong() < hub.asLong()) hub = pos;
+		}
+		if (hub == null) return neighbours;
+		if (hub.equals(self)) neighbours.addAll(network);
+		else neighbours.add(hub);
 		return neighbours;
 	}
 

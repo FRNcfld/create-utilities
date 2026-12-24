@@ -55,10 +55,12 @@ public class VoidLinkHandler {
 				} else {
 					behaviour.setOwner(behaviour.getOwner() == null ? player.getGameProfile() : null);
 				}
+				// 仅服务端播放，由服务端广播给附近客户端，避免双端各播一次
+				world.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, .25f, .1f);
 			}
 			event.setCanceled(true);
 			event.setCancellationResult(InteractionResult.SUCCESS);
-			world.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, .25f, .1f);
+			break;
 		}
 	}
 

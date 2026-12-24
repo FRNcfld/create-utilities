@@ -75,13 +75,13 @@ public class VoidChestContainer extends MenuBase<VoidChestTileEntity> {
 
 		ItemStack stack = clickedSlot.getItem();
 		int size = contentHolder.getItemStorage().getSlots();
-		boolean success;
 		if (index < size) {
-			success = !moveItemStackTo(stack, size, slots.size(), false);
-			contentHolder.getItemStorage().onContentsChanged(index);
-		} else success = !moveItemStackTo(stack, 0, size - 1, false);
+			if (!moveItemStackTo(stack, size, slots.size(), false)) return ItemStack.EMPTY;
+		} else if (!moveItemStackTo(stack, 0, size, false)) {
+			return ItemStack.EMPTY;
+		}
 
-		return success ? ItemStack.EMPTY : stack;
+		return stack;
 	}
 
 	@Override

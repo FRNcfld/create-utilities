@@ -55,17 +55,16 @@ public class VoidTankBlock extends Block implements IWrenchable, IBE<VoidTankTil
 	@Override
 	public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 
+		if (!(world.getBlockEntity(pos) instanceof VoidTankTileEntity te)) return InteractionResult.PASS;
+		if (!te.isOwner(player)) return InteractionResult.PASS;
+
 		ItemStack heldItem = player.getItemInHand(hand);
-
 		if (heldItem.isEmpty()) return InteractionResult.PASS;
-		if (!player.isCreative()) return InteractionResult.PASS;
-
-		FluidHelper.FluidExchange exchange = null;
-		if (!(world.getBlockEntity(pos) instanceof VoidTankTileEntity te)) return InteractionResult.FAIL;
 
 		FluidTank fluidTank = te.getFluidStorage();
 		if (fluidTank == null) return InteractionResult.PASS;
 
+		FluidHelper.FluidExchange exchange = null;
 		if (FluidHelper.tryEmptyItemIntoBE(world, player, hand, heldItem, te)){
 			exchange = FluidHelper.FluidExchange.ITEM_TO_TANK;
 		} else if (FluidHelper.tryFillItemFromBE(world, player, hand, heldItem, te))

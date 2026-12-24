@@ -7,10 +7,14 @@ import net.minecraftforge.items.ItemStackHandler;
 
 public class VoidChestInventory extends ItemStackHandler {
 
-	private final NetworkKey key;
+	private NetworkKey key;
 
 	public VoidChestInventory(NetworkKey key) {
 		super(27);
+		this.key = key;
+	}
+
+	public void setKey(NetworkKey key) {
 		this.key = key;
 	}
 

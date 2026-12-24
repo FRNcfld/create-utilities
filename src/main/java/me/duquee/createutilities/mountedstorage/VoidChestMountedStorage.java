@@ -32,7 +32,14 @@ public class VoidChestMountedStorage extends WrapperMountedItemStorage<VoidChest
     }
 
     private VoidChestMountedStorage(VoidMotorNetworkHandler.NetworkKey key) {
-        this(CreateUtilities.VOID_CHEST_INVENTORIES_DATA.computeStorageIfAbsent(key));
+        this(getInventory(key));
+    }
+
+    private static VoidChestInventory getInventory(VoidMotorNetworkHandler.NetworkKey key) {
+        // 客户端反序列化编队数据时 VOID_CHEST_INVENTORIES_DATA 尚未初始化，退化为独立库存避免 NPE
+        if (CreateUtilities.VOID_CHEST_INVENTORIES_DATA != null)
+            return CreateUtilities.VOID_CHEST_INVENTORIES_DATA.computeStorageIfAbsent(key);
+        return new VoidChestInventory(key);
     }
 
     @Override

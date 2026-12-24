@@ -6,7 +6,7 @@ plugins {
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
 }
 
-version = "${mod_version}+${minecraft_version}"
+version = "${mod_version}"
 group = project.maven_group
 
 base {

@@ -1,6 +1,5 @@
 package me.duquee.createutilities.blocks.voidtypes.motor;
 
-import com.mojang.authlib.GameProfile;
 
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import me.duquee.createutilities.CreateUtilities;
@@ -10,9 +9,7 @@ import me.duquee.createutilities.voidlink.VoidLinkSlot;
 import net.minecraft.core.BlockPos;
 
 import org.apache.commons.lang3.tuple.Triple;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.Set;
 
 public class VoidMotorLinkBehaviour extends VoidLinkBehaviour {
@@ -38,14 +35,6 @@ public class VoidMotorLinkBehaviour extends VoidLinkBehaviour {
 
 	public Set<BlockPos> getNetwork() {
 		return getHandler().getNetworkOf(getWorld(), this);
-	}
-
-	@Override
-	public void setOwner(@Nullable GameProfile owner) {
-		super.setOwner(owner);
-		if (!Objects.equals(getOwner(), owner)) {
-			getHandler().removeFromNetwork(getWorld(), this);
-		}
 	}
 
 	@Override

@@ -81,10 +81,10 @@ public class VoidChestBlock extends HorizontalDirectionalBlock implements IWrenc
 
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (!(level.getBlockEntity(pos) instanceof VoidChestTileEntity voidChest)) return InteractionResult.PASS;
+		if (!voidChest.isOwner(player)) return InteractionResult.FAIL;
 		if (level.isClientSide) return InteractionResult.SUCCESS;
-		withBlockEntityDo(level, pos, voidChest ->
-				NetworkHooks.openScreen((ServerPlayer) player, voidChest, voidChest::sendToMenu)
-		);
+		NetworkHooks.openScreen((ServerPlayer) player, voidChest, voidChest::sendToMenu);
 		return InteractionResult.SUCCESS;
 	}
 

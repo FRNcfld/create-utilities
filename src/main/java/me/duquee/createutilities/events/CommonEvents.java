@@ -4,9 +4,11 @@ import me.duquee.createutilities.CreateUtilities;
 import me.duquee.createutilities.blocks.voidtypes.battery.VoidBatteryData;
 import me.duquee.createutilities.blocks.voidtypes.chest.VoidChestInventoriesData;
 import me.duquee.createutilities.blocks.voidtypes.tank.VoidTanksData;
+import me.duquee.createutilities.networking.VoidSyncManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.storage.DimensionDataStorage;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -39,6 +41,11 @@ public class CommonEvents {
 	@SubscribeEvent
 	public static void onUnload(LevelEvent.Unload event) {
 		CreateUtilities.VOID_MOTOR_LINK_NETWORK_HANDLER.onUnloadWorld(event.getLevel());
+	}
+
+	@SubscribeEvent
+	public static void onServerTick(TickEvent.ServerTickEvent event) {
+		if (event.phase == TickEvent.Phase.END) VoidSyncManager.tick(event.getServer());
 	}
 
 }

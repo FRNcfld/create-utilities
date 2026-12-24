@@ -39,6 +39,8 @@ import java.util.List;
 
 public class VoidLinkRenderer {
 
+	private static final AABB HIT_BOX = new AABB(Vec3.ZERO, Vec3.ZERO).inflate(.25f);
+
 	public static void tick() {
 		Minecraft mc = Minecraft.getInstance();
 		HitResult target = mc.hitResult;
@@ -57,7 +59,7 @@ public class VoidLinkRenderer {
 		Component player = Component.translatable(CreateUtilities.ID + ".logistics.owner");
 
 		for (int index : VoidLinkHandler.arr012) {
-			AABB bb = new AABB(Vec3.ZERO, Vec3.ZERO).inflate(.25f);
+			AABB bb = HIT_BOX;
 			Component label = index < 2 ? (index == 0 ? freq1 : freq2) : player;
 			boolean hit = behaviour.testHit(index, target.getLocation());
 			ValueBoxTransform transform = behaviour.getSlot(index);

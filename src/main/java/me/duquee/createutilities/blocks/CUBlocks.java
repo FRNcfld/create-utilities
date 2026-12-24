@@ -1,26 +1,19 @@
 package me.duquee.createutilities.blocks;
 
-import com.simibubi.create.AllTags;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
-import com.simibubi.create.content.decoration.MetalLadderBlock;
-import com.simibubi.create.content.decoration.MetalScaffoldingBlock;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.foundation.data.BuilderTransformers;
 import com.simibubi.create.foundation.data.SharedProperties;
-import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import me.duquee.createutilities.blocks.voidtypes.battery.VoidBatteryBlock;
 import me.duquee.createutilities.blocks.voidtypes.chest.VoidChestBlock;
 import me.duquee.createutilities.blocks.voidtypes.motor.VoidMotorBlock;
 import me.duquee.createutilities.blocks.voidtypes.tank.VoidTankBlock;
-import me.duquee.createutilities.items.CUItems;
 import me.duquee.createutilities.mountedstorage.CUMountedStorages;
 import me.duquee.createutilities.tabs.CUCreativeTabs;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -42,28 +35,6 @@ public class CUBlocks {
 			.properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
 			.transform(pickaxeOnly())
 			.simpleItem()
-			.register();
-
-	public static final BlockEntry<MetalScaffoldingBlock> VOID_STEEL_SCAFFOLD = REGISTRATE.block("void_steel_scaffolding", MetalScaffoldingBlock::new)
-			.transform(BuilderTransformers.scaffold("void_steel",
-					() -> DataIngredient.items(CUItems.VOID_STEEL_INGOT.get()), MapColor.COLOR_GREEN,
-					CUSpriteShifts.VOID_STEEL_SCAFFOLD, CUSpriteShifts.VOID_STEEL_SCAFFOLD_INSIDE, CUSpriteShifts.VOID_CASING))
-			.register();
-
-	public static final BlockEntry<MetalLadderBlock> VOID_STEEL_LADDER = REGISTRATE.block("void_steel_ladder", MetalLadderBlock::new)
-			.transform(BuilderTransformers.ladder("void_steel",
-					() -> DataIngredient.items(CUItems.VOID_STEEL_INGOT.get()), MapColor.COLOR_GREEN))
-			.register();
-
-	public static final BlockEntry<IronBarsBlock> VOID_STEEL_BARS = REGISTRATE.block("void_steel_bars", IronBarsBlock::new)
-			.addLayer(() -> RenderType::cutoutMipped)
-			.initialProperties(() -> Blocks.IRON_BARS)
-			.properties(p -> p.sound(SoundType.COPPER).mapColor(MapColor.COLOR_GREEN))
-			.tag(AllTags.AllBlockTags.WRENCH_PICKUP.tag)
-			.tag(AllTags.AllBlockTags.FAN_TRANSPARENT.tag)
-			.transform(pickaxeOnly())
-			.item()
-			.build()
 			.register();
 
 	public static final BlockEntry<CasingBlock> VOID_CASING = REGISTRATE.block("void_casing", CasingBlock::new)
@@ -118,22 +89,6 @@ public class CUBlocks {
 			.item()
 			.properties(p -> p.rarity(Rarity.EPIC))
 			.transform(customItemModel())
-			.register();
-
-	public static final BlockEntry<Block> AMETHYST_TILES = REGISTRATE.block("amethyst_tiles", Block::new)
-			.initialProperties(() -> Blocks.DEEPSLATE)
-			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PURPLE).requiresCorrectToolForDrops())
-			.properties(p -> p.sound(SoundType.AMETHYST_CLUSTER))
-			.transform(pickaxeOnly())
-			.simpleItem()
-			.register();
-
-	public static final BlockEntry<Block> SMALL_AMETHYST_TILES = REGISTRATE.block("small_amethyst_tiles", Block::new)
-			.initialProperties(() -> Blocks.DEEPSLATE)
-			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PURPLE).requiresCorrectToolForDrops())
-			.properties(p -> p.sound(SoundType.AMETHYST_CLUSTER))
-			.transform(pickaxeOnly())
-			.simpleItem()
 			.register();
 
 	public static void register() {}

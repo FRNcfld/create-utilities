@@ -16,7 +16,7 @@ public final class CUConfig {
 
 		VOID_BATTERY_CAPACITY = builder
 				.comment("Maximum energy stored per Void Battery network, in FE.")
-				.defineInRange("capacity", 6400000, 1, Integer.MAX_VALUE);
+				.defineInRange("capacity", 64000000, 1, Integer.MAX_VALUE);
 
 		VOID_BATTERY_TRANSFER_SPEED = builder
 				.comment("Maximum energy received or extracted per tick by a Void Battery network, in FE/t.")
@@ -25,7 +25,6 @@ public final class CUConfig {
 		builder.pop();
 		SPEC = builder.build();
 	}
-
 	private CUConfig() {
 	}
 

@@ -24,23 +24,20 @@ public class VoidMotorNetworkHandler {
 			new IdentityHashMap<>();
 
 	public Set<BlockPos> getNetworkOf(LevelAccessor world, VoidMotorLinkBehaviour actor) {
-		Map<NetworkKey, Set<BlockPos>> networksInWorld = networksIn(world);
-		NetworkKey key = actor.getNetworkKey();
-		if (!networksInWorld.containsKey(key))
-			networksInWorld.put(key, new LinkedHashSet<>());
-		return networksInWorld.get(key);
+		return networksIn(world).computeIfAbsent(actor.getNetworkKey(), k -> new LinkedHashSet<>());
 	}
 
 	public Map<NetworkKey, Set<BlockPos>> networksIn(LevelAccessor world) {
-		if (!connections.containsKey(world)) {
-			Create.LOGGER.warn("Tried to Access unprepared network space of " + WorldHelper.getDimensionID(world));
-			return new HashMap<>();
+		Map<NetworkKey, Set<BlockPos>> networks = connections.get(world);
+		if (networks == null) {
+			networks = new HashMap<>();
+			connections.put(world, networks);
 		}
-		return connections.get(world);
+		return networks;
 	}
 
 	public void onLoadWorld(LevelAccessor world) {
-		connections.put(world, new HashMap<>());
+		connections.computeIfAbsent(world, w -> new HashMap<>());
 		Create.LOGGER.debug("Prepared Void Motor Network Space for " + WorldHelper.getDimensionID(world));
 	}
 
@@ -56,9 +53,12 @@ public class VoidMotorNetworkHandler {
 
 	public void removeFromNetwork(LevelAccessor world, VoidMotorLinkBehaviour actor) {
 		if (actor.blockEntity instanceof VoidMotorTileEntity voidMotor) voidMotor.onDisconnectFromVoidNetwork();
-		Set<BlockPos> network = getNetworkOf(world, actor);
+		Map<NetworkKey, Set<BlockPos>> networksInWorld = networksIn(world);
+		NetworkKey key = actor.getNetworkKey();
+		Set<BlockPos> network = networksInWorld.get(key);
+		if (network == null) return;
 		network.remove(actor.getPos());
-		if (network.isEmpty()) networksIn(world).remove(actor.getNetworkKey());
+		if (network.isEmpty()) networksInWorld.remove(key);
 	}
 
 	public static class NetworkKey {
@@ -66,10 +66,13 @@ public class VoidMotorNetworkHandler {
 		@Nullable
 		public final GameProfile owner;
 		public final Couple<Frequency> frequencies;
+		private final int hash;
 
 		public NetworkKey(@Nullable GameProfile owner, Frequency frequencyFirst, Frequency frequencySecond) {
 			this.owner = owner;
 			this.frequencies = Couple.create(frequencyFirst, frequencySecond);
+			int ownerHash = owner == null ? 0 : owner.getId() != null ? owner.getId().hashCode() : owner.hashCode();
+			this.hash = 31 * ownerHash + frequencies.hashCode();
 		}
 
 		public void writeToBuffer(FriendlyByteBuf buffer) {
@@ -89,7 +92,7 @@ public class VoidMotorNetworkHandler {
 
 		@Override
 		public int hashCode() {
-			return Objects.hash(owner, frequencies);
+			return hash;
 		}
 
 		@Override
@@ -99,7 +102,14 @@ public class VoidMotorNetworkHandler {
 			if (obj == null || getClass() != obj.getClass())
 				return false;
 			NetworkKey other = (NetworkKey) obj;
-			return Objects.equals(owner, other.owner) && frequencies.equals(other.frequencies);
+			return sameOwner(owner, other.owner) && frequencies.equals(other.frequencies);
+		}
+
+		private static boolean sameOwner(@Nullable GameProfile a, @Nullable GameProfile b) {
+			if (a == b) return true;
+			if (a == null || b == null) return false;
+			if (a.getId() != null && b.getId() != null) return a.getId().equals(b.getId());
+			return Objects.equals(a, b);
 		}
 
 		public CompoundTag serialize() {

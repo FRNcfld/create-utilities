@@ -13,6 +13,11 @@ public class VoidTanksData extends VoidStorageData<VoidTank> {
 	}
 
 	@Override
+	protected boolean pruneEmptyOnSave() {
+		return true;
+	}
+
+	@Override
 	public @NotNull CompoundTag save(@NotNull CompoundTag tag) {
 		return super.save(tag, VoidTank::isEmpty, tank -> tank.writeToNBT(new CompoundTag()));
 	}

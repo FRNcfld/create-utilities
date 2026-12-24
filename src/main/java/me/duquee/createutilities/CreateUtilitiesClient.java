@@ -13,7 +13,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public class CreateUtilitiesClient {
 
 	public static final VoidStorageClient<FluidTank> VOID_TANKS = new VoidStorageClient<>(
-			k -> new FluidTank(VoidTank.CAPACITY));
+			k -> new FluidTank(VoidTank.capacity()));
 
 	public static final VoidStorageClient<VoidBattery> VOID_BATTERIES = new VoidStorageClient<>(
 			VoidBattery::new);

@@ -24,7 +24,7 @@ public class VoidTankUpdatePacket extends SimplePacketBase {
 
 	public VoidTankUpdatePacket(FriendlyByteBuf buffer) {
 		key = NetworkKey.fromBuffer(buffer);
-		tank = new FluidTank(VoidTank.CAPACITY).readFromNBT(buffer.readNbt());
+		tank = new FluidTank(VoidTank.capacity()).readFromNBT(buffer.readNbt());
 	}
 
 	@Override

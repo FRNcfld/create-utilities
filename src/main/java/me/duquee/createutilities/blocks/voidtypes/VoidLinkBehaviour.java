@@ -35,6 +35,9 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 	VoidLinkSlot secondSlot;
 	VoidLinkSlot playerSlot;
 
+	@Nullable
+	private NetworkKey cachedNetworkKey;
+
 	public VoidLinkBehaviour(SmartBlockEntity te,
 							 Triple<VoidLinkSlot, VoidLinkSlot, VoidLinkSlot> slots) {
 		super(te);
@@ -54,6 +57,8 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 			CompoundTag compoundTag = new CompoundTag();
 			NbtUtils.writeGameProfile(compoundTag, this.owner);
 			nbt.put("Owner", compoundTag);
+		} else {
+			nbt.remove("Owner");
 		}
 
 	}
@@ -66,10 +71,13 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 		frequencyLast = Frequency.of(ItemStack.of(nbt.getCompound("FrequencyLast")));
 
 		owner = nbt.contains("Owner", 10) ? NbtUtils.readGameProfile(nbt.getCompound("Owner")) : null;
+		cachedNetworkKey = null;
 	}
 
 	public NetworkKey getNetworkKey() {
-		return new NetworkKey(owner, frequencyFirst, frequencyLast);
+		if (cachedNetworkKey == null)
+			cachedNetworkKey = new NetworkKey(owner, frequencyFirst, frequencyLast);
+		return cachedNetworkKey;
 	}
 
 	public void setFrequency(boolean first, ItemStack stack) {
@@ -86,6 +94,7 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 
 		if (!changed) return;
 
+		cachedNetworkKey = null;
 		blockEntity.sendData();
 		onJoinNetwork();
 
@@ -94,7 +103,8 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 	}
 
 	private void updateBlock() {
-		blockEntity.getLevel().blockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState().getBlock());
+		if (blockEntity.getLevel() != null)
+			blockEntity.getLevel().blockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState().getBlock());
 	}
 
 	public boolean testHit(int index, Vec3 hit) {
@@ -128,9 +138,10 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 	}
 
 	public void setOwner(@Nullable GameProfile owner) {
-		if (!Objects.equals(this.owner, owner)) {
+		if (!sameOwner(this.owner, owner)) {
 			onLeaveNetwork();
 			this.owner = owner;
+			cachedNetworkKey = null;
 			blockEntity.sendData();
 			onJoinNetwork();
 			updateBlock();
@@ -141,7 +152,17 @@ public class VoidLinkBehaviour extends BlockEntityBehaviour implements Clipboard
 	protected void onJoinNetwork() {}
 
 	public boolean isOwner(Player player) {
-		return owner == null || player.getGameProfile().equals(owner);
+		return owner == null || (player != null && sameOwner(owner, player.getGameProfile()));
+	}
+
+	/**
+	 * 以 UUID 比较所有者：玩家改名后 GameProfile 的 name 会变化，但 UUID 不变。
+	 */
+	public static boolean sameOwner(@Nullable GameProfile a, @Nullable GameProfile b) {
+		if (a == b) return true;
+		if (a == null || b == null) return false;
+		if (a.getId() != null && b.getId() != null) return a.getId().equals(b.getId());
+		return Objects.equals(a, b);
 	}
 
 	@Override

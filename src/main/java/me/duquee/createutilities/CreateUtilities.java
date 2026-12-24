@@ -42,7 +42,7 @@ public class CreateUtilities {
 	public static VoidBatteryData VOID_BATTERIES_DATA;
 
 	public CreateUtilities() {
-		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CUConfig.SPEC);
+		ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, CUConfig.SPEC);
 		onCtor();
 	}
 
