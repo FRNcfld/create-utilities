@@ -1,88 +1,66 @@
-
-buildscript {
-    ext.kotlin_version = '2.0.21'
-    repositories {
-        maven { url = 'https://maven.minecraftforge.net' }
-        mavenCentral()
-        jcenter()
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public' }
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
-    }
-}
-
 plugins {
     id 'eclipse'
+    id 'idea'
     id 'maven-publish'
-    id 'com.matthewprenger.cursegradle' version '1.4.0'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
 }
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'kotlin'
-apply plugin: 'org.spongepowered.mixin'
-
 
 version = "${mod_version}+${minecraft_version}"
 group = project.maven_group
-archivesBaseName = project.archives_base_name
 
+base {
+    archivesName = project.archives_base_name
+}
+
+// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
-minecraft {
-    mappings channel: 'official', version: "${minecraft_version}"
 
-    // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg') // Currently, this location cannot be changed from the default.
+minecraft {
+    // 映射与 Create 6.0.x 对齐（Parchment 2023.08.20），否则 Create 的 mixin refmap 在开发环境失效。
+    mappings channel: mapping_channel, version: mapping_version
+
+    copyIdeResources = true
+
+    // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
     runs {
-        client {
+        configureEach {
             workingDirectory project.file('run')
+
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
-            property 'forge.enabledGameTestNamespaces', 'createutilities'
+
+            // Create 使用了 MixinExtras，需要 refmap 重映射才能解析注入目标。
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
             mods {
                 createutilities {
                     source sourceSets.main
                 }
             }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', 'createutilities'
         }
 
         server {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
             property 'forge.enabledGameTestNamespaces', 'createutilities'
-            mods {
-                createutilities {
-                    source sourceSets.main
-                }
-            }
+            args '--nogui'
         }
 
         gameTestServer {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
             property 'forge.enabledGameTestNamespaces', 'createutilities'
-            mods {
-                createutilities {
-                    source sourceSets.main
-                }
-            }
         }
 
         data {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
+            workingDirectory project.file('run-data')
+
             args '--mod', 'createutilities', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-            mods {
-                createutilities {
-                    source sourceSets.main
-                }
-            }
         }
     }
 }
@@ -90,20 +68,23 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    mavenCentral() // 部分传递依赖只存在于 Central
 
-    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
-    maven { url = "https://maven.tterrag.com" } // Registrate
+    // Create 依赖栈：Create / Ponder / Flywheel
+    maven { url = "https://maven.createmod.net" }
+
+    // Registrate。限定 group：该镜像对其它模块会返回 502，Gradle 把 5xx 当成致命错误，
+    // 一旦让它参与其它模块的查找就会中断整个依赖解析。
     maven {
-        url 'https://www.cursemaven.com'
+        name = "Ithundxr Mirror"
+        url = "https://maven.ithundxr.dev/mirror"
         content {
-            includeGroup "curse.maven"
+            includeGroup "com.tterrag.registrate"
         }
     }
-    mavenCentral()
 }
 
 dependencies {
-
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // Create, Ponder, Flywheel, Registrate
@@ -112,9 +93,10 @@ dependencies {
     compileOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"))
     runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"))
     implementation(fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}"))
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    implementation("io.github.llamalad7:mixinextras-forge:0.4.1")
 
+    // Create 6.0 的 mixin 依赖 MixinExtras，slim 分类器剥离了 Create 内嵌的这份库，
+    // 开发运行期必须补上，否则 Create 的 mixin 应用时会抛 ClassMetadataNotFoundException。
+    runtimeOnly "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
 }
 
 jar {
@@ -148,15 +130,4 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-}
-compileKotlin {
-}
-
-// GPT fix for circular dependency.
-mixin {
-    add sourceSets.main, "createutilities.refmap.json"
-    config "createutilities.mixins.json"
-
-    // This helps prevent task cycle issues
-    reobfSrgFile = file("${buildDir}/createSrgToMcp/output.srg")
 }
