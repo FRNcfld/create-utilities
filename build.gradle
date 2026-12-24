@@ -28,7 +28,10 @@ repositories {
 	maven { url = "https://maven.terraformersmc.com/releases/" } // Mod Menu
 	maven { url = "https://mvn.devos.one/snapshots/" } // Create, Forge Tags, Milk Lib, Registrate
 	maven { url = "https://mvn.devos.one/releases" } // Porting Lib
-	maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // Forge Config API Port
+	// Flywheel 0.6.10-2 is no longer hosted on maven.tterrag.com, and the Fuzss maven
+	// (raw.githubusercontent.com) used for Forge Config API Port is unreachable on some networks.
+	// Both jars were extracted from Create's bundled META-INF/jars into this local repository.
+	maven { url = uri("local-maven") } // Flywheel & Forge Config API Port
 	maven { url = "https://maven.jamieswhiteshirt.com/libs-release" } // Reach Entity Attributes
 	maven { url = "https://jitpack.io/" } // Mixin Extras, Fabric ASM
 	maven { url = "https://maven.tterrag.com/" } // Flywheel

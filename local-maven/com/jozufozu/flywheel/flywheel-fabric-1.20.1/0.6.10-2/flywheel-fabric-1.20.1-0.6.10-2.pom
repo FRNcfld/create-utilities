@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.jozufozu.flywheel</groupId>
+  <artifactId>flywheel-fabric-1.20.1</artifactId>
+  <version>0.6.10-2</version>
+  <packaging>jar</packaging>
+  <name>Flywheel (Fabric 1.20.1)</name>
+  <description>Extracted from create-fabric-0.5.1-f-build.1335+mc1.20.1.jar (META-INF/jars). No extra Maven dependencies; Fabric API and loader are declared by Create.</description>
+</project>
