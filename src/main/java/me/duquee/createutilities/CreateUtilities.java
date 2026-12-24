@@ -8,6 +8,7 @@ import me.duquee.createutilities.blocks.voidtypes.battery.VoidBatteryData;
 import me.duquee.createutilities.blocks.voidtypes.chest.VoidChestInventoriesData;
 import me.duquee.createutilities.blocks.voidtypes.motor.VoidMotorNetworkHandler;
 import me.duquee.createutilities.blocks.voidtypes.tank.VoidTanksData;
+import me.duquee.createutilities.config.CUConfig;
 import me.duquee.createutilities.items.CUItems;
 import me.duquee.createutilities.mountedstorage.CUMountedStorages;
 import me.duquee.createutilities.networking.CUPackets;
@@ -17,7 +18,9 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -39,6 +42,7 @@ public class CreateUtilities {
 	public static VoidBatteryData VOID_BATTERIES_DATA;
 
 	public CreateUtilities() {
+		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CUConfig.SPEC);
 		onCtor();
 	}
 

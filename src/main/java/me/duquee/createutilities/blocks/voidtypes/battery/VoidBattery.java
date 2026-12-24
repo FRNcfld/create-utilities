@@ -2,6 +2,7 @@ package me.duquee.createutilities.blocks.voidtypes.battery;
 
 import me.duquee.createutilities.CreateUtilities;
 import me.duquee.createutilities.blocks.voidtypes.motor.VoidMotorNetworkHandler.NetworkKey;
+import me.duquee.createutilities.config.CUConfig;
 import me.duquee.createutilities.networking.CUPackets;
 import me.duquee.createutilities.networking.packets.VoidBatteryUpdatePacket;
 import net.minecraft.nbt.CompoundTag;
@@ -13,7 +14,9 @@ public class VoidBattery extends EnergyStorage {
 	private final NetworkKey key;
 
 	public VoidBattery(NetworkKey key) {
-		super(32000, 4096, 4096);
+		super(CUConfig.voidBatteryCapacity(),
+				CUConfig.voidBatteryTransferSpeed(),
+				CUConfig.voidBatteryTransferSpeed());
 		this.key = key;
 	}
 
@@ -47,7 +50,8 @@ public class VoidBattery extends EnergyStorage {
 	}
 
 	public void deserializeNBT(CompoundTag nbt) {
-		energy = nbt.getInt("Energy");
+		// 配置容量可能小于存档中的旧储能，读档时按当前容量截断
+		energy = Math.min(nbt.getInt("Energy"), getMaxEnergyStored());
 	}
 
 }
